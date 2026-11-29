@@ -1,4 +1,4 @@
-name: Build RSDKv5 + U
+name: Build RSDKv5 + u
 
 on:
   push:
