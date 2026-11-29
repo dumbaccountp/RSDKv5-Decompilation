@@ -127,7 +127,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: "c0des1ayr/AHyperMania"
-          path: "hypermania"
+          path: "AHyperMania"
       - name: Setup RSDKv5 dependencies
         working-directory: ./dependencies/android
         run: |
@@ -145,12 +145,12 @@ jobs:
           ln -s $PWD/RSDKv5-GameAPI RSDKv5-Example-Mods/ManiaTouchControls/GameAPI
           ln -s $PWD/RSDKv5-GameAPI RSDKv5-Example-Mods/UltrawideMania/GameAPI
           ln -s $PWD/RSDKv5-GameAPI RSDKv5-Example-Mods/MaxControl/GameAPI
-          ln -s $PWD/RSDKv5-GameAPI hypermania/src/GameAPI
+          ln -s $PWD/RSDKv5-GameAPI AHyperMania/GameAPI
           ln -s $PWD/Sonic-Mania-Decompilation ./android/app/jni/Game
           ln -s $PWD/RSDKv5-Example-Mods/ManiaTouchControls ./android/app/jni/MTC
           ln -s $PWD/RSDKv5-Example-Mods/UltrawideMania ./android/app/jni/UWM
           ln -s $PWD/RSDKv5-Example-Mods/MaxControl ./android/app/jni/MC
-          ln -s $PWD/hypermania ./android/app/jni/HM
+          ln -s $PWD/AHyperMania ./android/app/jni/HM
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
