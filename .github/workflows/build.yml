@@ -127,7 +127,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: "c0des1ayr/AHyperMania"
-          path: "AHyperMania"
+          path: "hypermania"
       - name: Setup RSDKv5 dependencies
         working-directory: ./dependencies/android
         run: |
@@ -144,10 +144,13 @@ jobs:
           ln -s $PWD $PWD/Sonic-Mania-Decompilation/dependencies/RSDKv5
           ln -s $PWD/RSDKv5-GameAPI RSDKv5-Example-Mods/ManiaTouchControls/GameAPI
           ln -s $PWD/RSDKv5-GameAPI RSDKv5-Example-Mods/UltrawideMania/GameAPI
+          ln -s $PWD/RSDKv5-GameAPI RSDKv5-Example-Mods/MaxControl/GameApi
+          ln -s $PWD/RSDKv5-GameApi hypermania/GameApi
           ln -s $PWD/Sonic-Mania-Decompilation ./android/app/jni/Game
           ln -s $PWD/RSDKv5-Example-Mods/ManiaTouchControls ./android/app/jni/MTC
           ln -s $PWD/RSDKv5-Example-Mods/UltrawideMania ./android/app/jni/UWM
-          ln -s $PWD/AHyperMania ./android/app/jni/hypermania
+          ln -s $PWD/RSDKv5-Example-Mods/MaxControl ./android/app/jni/MC
+          ln -s $PWD/hypermania ./android/app/jni/HM
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
@@ -171,12 +174,14 @@ jobs:
           cp -r android/app/jni/MTC/build/* artifacts/mods/MTC
           mkdir -p artifacts/mods/UWM
           cp -r android/app/jni/UWM/build/* artifacts/mods/UWM
-          mkdir -p artifacts/mods/hypermania
-          cp -r android/app/jni/hypermania/build/* artifacts/mods/hypermania
+          mkdir -p artifacts/mods/HM
+          cp -r android/app/jni/HM/build/* artifacts/mods/HM
+          mkdir -p artifacts/mods/MC
+          cp -r android/app/jni/MC/build/* artifacts/mods/MC
           mkdir -p artifacts/mods/GLShaders/Data/Shaders
           cp -r RSDKv5/Shaders/OGL artifacts/mods/GLShaders/Data/Shaders
           printf "Name=GLShaders\nDescription=OGLShaders\nAuthor=Ducky\nVersion=1.0.0\nTargetVersion=-1\n" > artifacts/mods/GLShaders/mod.ini
-          printf "[Mods]\nMTC=y\nUWM=y\nGLShaders=y\nHM=y\n" > artifacts/mods/modconfig.ini
+          printf "[Mods]\nMTC=y\nUWM=y\nGLShaders=y\nHM=y\nMC=y\n" > artifacts/mods/modconfig.ini
       # HACK: Remove RSDKv5 symlink in Mania to prevent warning in post checkout cleanup
       - name: Cleanup
         run: rm $PWD/Sonic-Mania-Decompilation/dependencies/RSDKv5
