@@ -126,6 +126,7 @@ jobs:
       - name: Checkout HyperMania
         uses: actions/checkout@v4
         with:
+          submodules: recursive
           repository: "c0des1ayr/AHyperMania"
           path: "AHyperMania"
       - name: Setup RSDKv5 dependencies
