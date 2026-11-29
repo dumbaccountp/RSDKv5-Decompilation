@@ -176,7 +176,7 @@ jobs:
           mkdir -p artifacts/mods/UWM
           cp -r android/app/jni/UWM/build/* artifacts/mods/UWM
           mkdir -p artifacts/mods/HM
-          cp -r android/app/jni/HM/build/* artifacts/mods/HM
+          cp -r android/app/jni/src/HM/build/* artifacts/mods/HM
           mkdir -p artifacts/mods/MC
           cp -r android/app/jni/MC/build/* artifacts/mods/MC
           mkdir -p artifacts/mods/GLShaders/Data/Shaders
