@@ -145,7 +145,7 @@ jobs:
           ln -s $PWD/RSDKv5-GameAPI RSDKv5-Example-Mods/ManiaTouchControls/GameAPI
           ln -s $PWD/RSDKv5-GameAPI RSDKv5-Example-Mods/UltrawideMania/GameAPI
           ln -s $PWD/RSDKv5-GameAPI RSDKv5-Example-Mods/MaxControl/GameAPI
-          ln -s $PWD/RSDKv5-GameApi hypermania/src/GameAPI
+          ln -s $PWD/RSDKv5-GameAPI hypermania/src/GameAPI
           ln -s $PWD/Sonic-Mania-Decompilation ./android/app/jni/Game
           ln -s $PWD/RSDKv5-Example-Mods/ManiaTouchControls ./android/app/jni/MTC
           ln -s $PWD/RSDKv5-Example-Mods/UltrawideMania ./android/app/jni/UWM
