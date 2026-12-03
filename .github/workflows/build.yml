@@ -2,16 +2,6 @@ name: Build RSDKv5 + u
 
 on:
   push:
-    paths:
-      - android/**
-      - dependencies/**
-      - RSDKv5/**
-      - RSDKv5U/**
-      - platforms/**
-      - .github/workflows/build.yml
-      - CMakeLists.txt
-    branches:
-      - master
 
 env:
   GENERAL_FLAGS: "-DCMAKE_BUILD_TYPE=Release"
@@ -111,7 +101,7 @@ jobs:
       - name: Checkout Sonic Mania
         uses: actions/checkout@v4
         with:
-          repository: "RSDKModding/Sonic-Mania-Decompilation"
+          repository: "dumbaccountp/Sonic-Mania-Decompilation"
           path: "Sonic-Mania-Decompilation"
       - name: Checkout Example-Mods
         uses: actions/checkout@v4
